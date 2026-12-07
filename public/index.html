@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f7f3"><meta name="description" content="A community map of toilets and restrooms, with honest notes on access, cleanliness and the way in.">
-  <title>ToiToi — Restroom map</title>
+  <title>RestroomPinpoint — Restroom map</title>
   <link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icons/icon-180.png">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
@@ -13,7 +13,7 @@
 <body>
 <div id="app">
   <header class="topbar">
-    <div class="brand"><div class="brand-mark">⌖</div><div><div class="brand-name">ToiToi</div><div class="brand-tag">A little help when you need it</div></div></div>
+    <div class="brand"><div class="brand-mark">⌖</div><div><div class="brand-name">RestroomPinpoint</div><div class="brand-tag">Find restrooms on the community map</div></div></div>
     <div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Search places or directions" autocomplete="off"></div>
     <button class="header-link" id="exportBtn" type="button">Export map data</button>
   </header>
@@ -102,7 +102,7 @@
   async function deleteSpot(spot){if(!confirm(`Delete “${spot.title}” from the map?`))return;try{await api(`/api/spots/${encodeURIComponent(spot.id)}`,{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({ownerToken:owners[spot.id]})});delete owners[spot.id];localStorage.setItem(KEY,JSON.stringify(owners));spots=spots.filter(s=>s.id!==spot.id);render();closeEditor();showToast('Place deleted.');}catch(err){showToast(err.message,true);}}
   $('search').addEventListener('input',render);
   $('locateBtn').addEventListener('click',()=>{if(!navigator.geolocation){showToast('Location is not available in this browser.',true);return;}navigator.geolocation.getCurrentPosition(({coords})=>{map.setView([coords.latitude,coords.longitude],16);L.circle([coords.latitude,coords.longitude],{radius:coords.accuracy,color:'#176d52'}).addTo(map);},()=>showToast('Could not get your location.',true),{enableHighAccuracy:true,timeout:10000});});
-  $('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(spots,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='toitoi-map.json';a.click();URL.revokeObjectURL(a.href);});
+  $('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(spots,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='restroompinpoint-map.json';a.click();URL.revokeObjectURL(a.href);});
   async function migrateLegacy(){const raw=localStorage.getItem('toiletMapPoints/leaflet-v1');if(!raw||localStorage.getItem('toitoi-legacy-migrated'))return;let old;try{old=JSON.parse(raw);}catch{return;}if(!Array.isArray(old)||!old.length)return;if(!confirm(`This browser has ${old.length} locally saved place(s) from the earlier version. Add them to the shared map?`)){localStorage.setItem('toitoi-legacy-migrated','1');return;}let done=0;for(const p of old){try{const f=new FormData();f.append('title',p.title||'Restroom');f.append('lat',p.lat);f.append('lng',p.lng);f.append('access',({public:'public',semi:'semi',private:'private',unknown:'unknown'})[p.status]||'unknown');f.append('hasToilet',p.hasToilet||'maybe');f.append('stepFree','unknown');f.append('desc',p.desc||'');const ownerToken=token();f.append('ownerToken',ownerToken);for(const data of (p.photos||[]).slice(0,4)){if(typeof data!=='string'||!data.startsWith('data:image/'))continue;const blob=await(await fetch(data)).blob();if(blob.size<=5*1024*1024)f.append('photos',blob,`legacy-${done}.jpg`);}const saved=await api('/api/spots',{method:'POST',body:f});owners[saved.id]=ownerToken;done++;}catch{}}localStorage.setItem(KEY,JSON.stringify(owners));localStorage.setItem('toitoi-legacy-migrated','1');spots=await api('/api/spots');render();showToast(`${done} of ${old.length} old place(s) added to the map.`);}
   window.addEventListener('keydown',(e)=>{if(e.key==='Escape')closeEditor();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('search').focus();}});
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(()=>{}));

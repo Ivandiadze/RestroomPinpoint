@@ -1,4 +1,4 @@
-const CACHE = 'toitoi-shell-v2';
+const CACHE = 'restroompinpoint-shell-v3';
 const SHELL = ['/', '/manifest.json'];
 
 self.addEventListener('install', (event) => {

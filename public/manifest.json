@@ -1,6 +1,6 @@
 {
-  "name": "ToiToi — Restroom map",
-  "short_name": "ToiToi",
+  "name": "RestroomPinpoint — Restroom map",
+  "short_name": "RestroomPinpoint",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

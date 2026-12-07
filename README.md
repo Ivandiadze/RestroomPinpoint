@@ -1,11 +1,11 @@
-# ToiToi-gis
+# RestroomPinpoint
 
 A small community restroom map. The site uses Leaflet and OpenStreetMap tiles; the same Railway service serves the app and its JSON API.
 
 ## Deploy on Railway
 
 1. Create a new Railway project/service and connect this repository. Do not attach this app to an unrelated service.
-2. In the ToiToi service, add a Volume mounted at `/data`.
+2. In the RestroomPinpoint service, add a Volume mounted at `/data`.
 3. Set `DATA_DIR=/data` in the service variables.
 4. Generate a public domain. Railway reads `railway.toml`, starts `npm start`, and checks `/api/health`.
 

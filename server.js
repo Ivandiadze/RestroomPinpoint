@@ -158,4 +158,4 @@ app.use((error, _req, res, _next) => {
   res.status(500).json({ error: 'Something went wrong.' });
 });
 
-app.listen(port, '0.0.0.0', () => console.log(`ToiToi-gis listening on ${port}; data: ${dataDir}`));
+app.listen(port, '0.0.0.0', () => console.log(`RestroomPinpoint listening on ${port}; data: ${dataDir}`));
