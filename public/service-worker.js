@@ -1,5 +1,5 @@
-const CACHE = 'restroompinpoint-shell-v3';
-const SHELL = ['/', '/manifest.json'];
+const CACHE = 'restroompinpoint-shell-v4';
+const SHELL = ['/', '/manifest.json', '/theme.css', '/icons/icon-32.png', '/icons/icon-180.png', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)));

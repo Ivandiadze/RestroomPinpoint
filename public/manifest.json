@@ -1,14 +1,13 @@
 {
-  "name": "RestroomPinpoint — Restroom map",
-  "short_name": "RestroomPinpoint",
+  "name": "Restroom Pinpoint - Restroom map",
+  "short_name": "Restroom Pinpoint",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f6f7f3",
-  "theme_color": "#f6f7f3",
+  "background_color": "#f7f7fc",
+  "theme_color": "#6d35f5",
   "icons": [
-    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png"}
   ]
 }

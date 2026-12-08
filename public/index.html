@@ -2,25 +2,66 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f7f3"><meta name="description" content="A community map of toilets and restrooms, with honest notes on access, cleanliness and the way in.">
+  <meta name="theme-color" content="#6d35f5"><meta name="description" content="A community map of toilets and restrooms, with honest notes on access, cleanliness and the way in.">
   <title>RestroomPinpoint — Restroom map</title>
-  <link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <link rel="manifest" href="/manifest.json"><link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png"><link rel="apple-touch-icon" href="/icons/icon-180.png">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <style>
-    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#202822;background:#f6f7f3;font-synthesis:none;--ink:#202822;--muted:#69746e;--line:#e4e9e2;--green:#176d52;--green2:#dff1e7;--paper:#fff;--shadow:0 12px 40px #17241b21}*{box-sizing:border-box}html,body,#app{height:100%;margin:0}body{overflow:hidden}.hidden{display:none!important}button,input,textarea,select{font:inherit}button{cursor:pointer}#app{display:grid;grid-template-rows:auto 1fr}.topbar{position:relative;z-index:500;display:flex;align-items:center;gap:14px;padding:12px clamp(12px,3vw,34px);background:#fffffff0;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:9px;min-width:max-content}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--green);color:white;font-size:18px}.brand-name{font-size:17px;font-weight:750;letter-spacing:-.04em}.brand-tag{font-size:11px;color:var(--muted);margin-top:1px}.search-wrap{position:relative;flex:1;max-width:620px;margin:auto}.search-wrap input{width:100%;height:42px;border:1px solid var(--line);border-radius:13px;background:#f8faf7;padding:0 14px 0 42px;outline:none}.search-wrap input:focus{border-color:#80b89d;box-shadow:0 0 0 3px #176d521c}.search-icon{position:absolute;left:14px;top:11px;color:#748078}.header-link{border:0;background:transparent;color:var(--muted);font-size:12px;white-space:nowrap}.map-shell{position:relative;min-height:0}#map{height:100%;width:100%;background:#e8eee8}.leaflet-container{font:inherit}.leaflet-control-attribution{font-size:10px!important}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff}.leaflet-popup-content-wrapper{border-radius:16px;box-shadow:var(--shadow)}.leaflet-popup-content{margin:14px;min-width:220px;max-width:300px}.spot-title{font-size:16px;font-weight:750;line-height:1.2;margin-bottom:6px}.spot-meta{color:var(--muted);font-size:12px;line-height:1.5}.spot-desc{font-size:13px;white-space:pre-wrap;line-height:1.45;margin:9px 0}.spot-photos{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}.spot-photos img{width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:9px}.ratings{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:12px 0}.rating-chip{padding:7px 4px;background:#f5f8f4;border-radius:9px;text-align:center}.rating-chip b{display:block;font-size:13px}.rating-chip span{font-size:10px;color:var(--muted)}.review-form{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.review-form p{font-size:12px;font-weight:650;margin:0 0 7px}.review-form label{font-size:10px;color:var(--muted)}.review-form select{width:100%;border:1px solid var(--line);border-radius:7px;padding:5px;margin:2px 0 6px;background:white}.review-form button,.popup-edit{width:100%;border:0;border-radius:9px;padding:8px;background:var(--green2);color:var(--green);font-weight:700;font-size:12px}.popup-edit{margin-top:7px;background:#f0f3ef;color:#39453d}.map-tools{position:absolute;z-index:400;right:18px;bottom:22px;display:grid;gap:9px}.tool-btn{min-height:44px;padding:0 15px;border:1px solid #dfe6de;border-radius:14px;background:white;box-shadow:var(--shadow);color:var(--ink);font-weight:650;display:flex;align-items:center;justify-content:center;gap:7px}.tool-btn.primary{background:var(--green);border-color:var(--green);color:white}.tool-btn.icon{width:44px;padding:0;font-size:17px}.map-note{position:absolute;z-index:400;left:18px;bottom:21px;padding:9px 12px;border:1px solid #e4e9e2;border-radius:12px;background:#ffffffed;color:var(--muted);font-size:11px;box-shadow:0 5px 18px #17241b12}.panel-backdrop{position:fixed;z-index:1200;inset:0;background:#17241b66;display:grid;place-items:center;padding:16px}.panel-backdrop.hidden{display:none}.panel{width:min(620px,100%);max-height:min(90dvh,820px);overflow:auto;border-radius:22px;background:white;box-shadow:0 26px 90px #0004;padding:24px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:18px}.panel-head h2{margin:0;font-size:22px;letter-spacing:-.04em}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.close-btn{border:0;background:#f0f3ef;border-radius:10px;width:36px;height:36px;font-size:19px;color:#536057}.field{margin:0 0 14px}.field label,.field-label{display:block;margin-bottom:6px;color:#4f5c53;font-size:12px;font-weight:650}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:11px;background:#fbfcfa;padding:11px 12px;color:var(--ink);outline:none}.field textarea{min-height:88px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#80b89d;box-shadow:0 0 0 3px #176d521c}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.coord-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border:1px dashed #b6c7ba;border-radius:11px;background:#f8faf7;margin:4px 0 15px}.coord-row span{font-size:12px;color:var(--muted)}.small-btn{border:1px solid var(--line);border-radius:9px;background:white;padding:8px 10px;color:var(--green);font-size:12px;font-weight:700;white-space:nowrap}.photo-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.photo-row input{max-width:100%;font-size:12px}.photo-preview{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:9px}.photo-preview img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}.panel-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:5px}.panel-actions button{border:1px solid var(--line);border-radius:11px;padding:10px 15px;background:white;font-weight:650}.panel-actions .save-btn{background:var(--green);border-color:var(--green);color:white}.panel-actions .delete-btn{margin-right:auto;color:#a93e35;background:#fff7f6}.toast{position:fixed;z-index:2000;left:50%;bottom:22px;transform:translate(-50%,20px);padding:11px 16px;border-radius:12px;background:#202822;color:white;font-size:13px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.toast.error{background:#8c302c}.leaflet-div-icon{background:transparent;border:0}.pin{width:34px;height:34px;border:3px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;background:var(--green);box-shadow:0 3px 11px #17241b55}.pin span{transform:rotate(45deg);font-size:14px;color:#fff}.loading{position:absolute;z-index:300;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:13px;color:var(--muted)}@media(max-width:640px){.topbar{gap:9px;padding:9px 11px}.brand{gap:7px}.brand-mark{width:32px;height:32px}.brand-name{font-size:15px}.brand-tag{display:none}.header-link{display:none}.search-wrap input{height:39px;font-size:13px;padding-left:34px}.search-icon{left:11px;top:10px}.map-tools{right:12px;bottom:15px}.map-note{left:10px;bottom:14px;max-width:55%;font-size:10px}.panel-backdrop{align-items:end;padding:0}.panel{width:100%;max-height:92dvh;border-radius:22px 22px 0 0;padding:20px 17px calc(18px + env(safe-area-inset-bottom))}.two-col{gap:8px}.panel-head h2{font-size:20px}}
-  </style>
+  <link rel="stylesheet" href="/theme.css"><style>:root{color-scheme:light;--primary:#6d35f5;--primary-dark:#5425d4;--primary-soft:#ede7ff;--background:#f7f7fc;--surface:#fff;--text:#17152e;--muted:#5d6075;--border:#e3e1ef;--success:#18783c;--shadow:0 6px 24px rgba(30,20,65,.13);--radius:18px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none}*{box-sizing:border-box}html,body,#app{height:100%;min-height:0;margin:0}body{overflow:hidden;background:var(--background);color:var(--text)}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.hidden{display:none!important}a{color:inherit}.theme-dark{color-scheme:dark;--background:#14121f;--surface:#201d30;--text:#f4f1ff;--muted:#b9b3ca;--border:#3b354e;--primary-soft:#30264b;--shadow:0 8px 26px rgba(0,0,0,.3)}#app{display:grid;grid-template-rows:74px minmax(0,1fr);background:var(--background)}.topbar{z-index:700;display:flex;align-items:center;gap:28px;padding:0 30px;background:var(--surface);border-bottom:1px solid var(--border)}.brand{display:flex;align-items:center;gap:12px;min-width:250px;text-decoration:none}.brand-icon{width:44px;height:44px;border-radius:13px}.brand-name{font-size:20px;font-weight:780;line-height:1.04;letter-spacing:-.045em}.brand-name span{display:block}.desktop-nav{display:flex;align-items:center;gap:8px;margin:auto}.nav-button{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 15px;border:0;border-radius:13px;background:transparent;color:var(--muted);font-weight:620}.nav-button:hover,.nav-button.active{background:var(--primary-soft);color:var(--primary)}.nav-button.add-nav{border:1px solid var(--border);background:var(--surface);color:var(--text)}.header-actions{display:flex;align-items:center;gap:12px}.theme-button{width:44px;height:44px;border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);font-size:19px}.language-label{color:var(--muted);font-size:13px;font-weight:650}.workspace{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:0}.sidebar{z-index:250;display:flex;flex-direction:column;min-width:0;min-height:0;padding:24px 18px 16px;background:var(--surface);border-right:1px solid var(--border);overflow:hidden}.sidebar-intro{padding:3px 4px 16px}.eyebrow{margin:0 0 12px;color:var(--primary);font-size:10px;font-weight:800;letter-spacing:.13em}.sidebar-intro h1{margin:0;font-size:27px;line-height:1.06;letter-spacing:-.045em}.sidebar-intro p{max-width:275px;margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.45}.search-panel{display:flex;gap:8px;margin:0 0 16px}.search-wrap{position:relative;flex:1;min-width:0}.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:19px}.search-wrap input{width:100%;height:46px;padding:0 12px 0 40px;border:1px solid var(--border);border-radius:14px;background:var(--background);color:var(--text);outline:none}.search-wrap input:focus{border-color:var(--primary);box-shadow:0 0 0 3px #6d35f522}.filters-button{display:none;min-width:46px;height:46px;border:1px solid var(--border);border-radius:14px;background:var(--surface);font-size:18px}.filter-panel{display:grid;gap:2px;margin:0 0 16px}.filter-heading{margin:0 0 6px;color:var(--muted);font-size:10px;font-weight:760;letter-spacing:.1em;text-transform:uppercase}.filter-item{display:flex;align-items:center;gap:11px;min-height:42px;padding:6px 8px;border-radius:11px;font-size:13px;font-weight:570;cursor:pointer}.filter-item:hover{background:var(--background)}.filter-item input{width:18px;height:18px;margin:0;accent-color:var(--primary)}.filter-note{margin:4px 8px 0;color:var(--muted);font-size:10px;line-height:1.4}.results-heading{display:flex;align-items:center;justify-content:space-between;margin:7px 4px 8px;font-size:12px;font-weight:760}.results-heading span{color:var(--muted);font-weight:550}.spot-list{min-height:0;overflow:auto;overscroll-behavior:contain}.spot-row{display:flex;width:100%;gap:11px;align-items:center;padding:10px 8px;border:0;border-bottom:1px solid var(--border);background:transparent;text-align:left}.spot-row:hover,.spot-row:focus-visible{background:var(--primary-soft);outline:none}.spot-row-icon,.photo-placeholder{display:grid;flex:0 0 52px;place-items:center;width:52px;height:52px;border-radius:13px;background:var(--primary-soft);color:var(--primary);font-size:14px;font-weight:800}.spot-row-copy{display:grid;min-width:0;gap:4px}.spot-row-title{overflow:hidden;font-size:13px;font-weight:730;text-overflow:ellipsis;white-space:nowrap}.spot-row-meta{color:var(--muted);font-size:11px;line-height:1.35}.empty-state{padding:18px 10px;color:var(--muted);font-size:13px;line-height:1.5}.map-pane{position:relative;z-index:1;min-width:0;min-height:0;background:#e8eaf2}#map{width:100%;height:100%;background:#e8eaf2}.leaflet-container{font:inherit}.leaflet-control-attribution{padding:3px 7px!important;border-radius:8px 0 0!important;background:#fffF!important;color:#25233a!important;font-size:10px!important}.leaflet-control-attribution a{color:#4a22c9!important}.leaflet-bar a,.leaflet-bar a:hover{width:42px!important;height:42px!important;line-height:42px!important;border-color:var(--border)!important;background:var(--surface)!important;color:var(--text)!important;font-size:18px!important}.leaflet-bar{overflow:hidden;border:1px solid var(--border)!important;border-radius:14px!important;box-shadow:var(--shadow)!important}.leaflet-bottom.leaflet-right .leaflet-control-zoom{margin:0 14px 52px 0}.map-tools{position:absolute;z-index:450;top:16px;right:17px;display:grid;gap:9px}.map-tool{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--border);border-radius:15px;background:var(--surface);box-shadow:var(--shadow);font-size:19px}.map-tool:hover{color:var(--primary)}.map-note{position:absolute;z-index:400;right:12px;bottom:6px;max-width:calc(100% - 24px);padding:4px 8px;border-radius:7px;background:#ffffffdf;color:#242239;font-size:10px}.rp-marker-icon{background:transparent;border:0}.rp-pin{display:grid;place-items:center;width:38px;height:42px;border:3px solid white;border-radius:50% 50% 50% 7px;transform:rotate(-45deg);background:linear-gradient(155deg,#8955ff,#5425d4);box-shadow:0 4px 12px #23144855;color:white}.rp-pin span{transform:rotate(45deg);font-size:13px;font-weight:800}.rp-pin.is-accessible{background:#5425d4;outline:3px solid #6d35f544}.rp-pin.is-active{transform:rotate(-45deg) scale(1.13);background:#3512a2}.user-dot{display:block;width:19px;height:19px;border:4px solid white;border-radius:50%;background:#1677ff;box-shadow:0 0 0 9px #1677ff32,0 2px 9px #11284c70}.draft-pin{width:34px;height:34px;border:4px solid #fff;border-radius:50%;background:#6d35f5;box-shadow:0 0 0 9px #6d35f533,0 2px 10px #24144f66}.pick-status{position:absolute;z-index:600;top:16px;left:50%;display:flex;align-items:center;gap:10px;max-width:calc(100% - 120px);padding:10px 12px;transform:translateX(-50%);border:1px solid var(--border);border-radius:15px;background:var(--surface);box-shadow:var(--shadow);font-size:12px}.pick-status span{color:var(--muted)}.pick-status button{min-height:40px;padding:0 12px;border:0;border-radius:11px;background:var(--primary);color:white;font-size:12px;font-weight:700;white-space:nowrap}.pick-status button.secondary{border:1px solid var(--border);background:var(--surface);color:var(--text)}.pick-hint{position:absolute;z-index:410;left:16px;bottom:16px;padding:9px 12px;border-radius:12px;background:var(--surface);box-shadow:var(--shadow);color:var(--muted);font-size:12px}.detail-card{position:absolute;z-index:520;left:50%;bottom:22px;width:min(510px,calc(100% - 44px));max-height:min(65vh,690px);overflow:auto;transform:translateX(-50%);border:1px solid var(--border);border-radius:21px;background:var(--surface);box-shadow:0 15px 44px #20153b30}.detail-close{position:absolute;z-index:2;top:11px;right:11px;display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--border);border-radius:12px;background:var(--surface);font-size:21px}.spot-detail{padding:16px}.detail-top{display:flex;align-items:center;gap:12px;padding-right:42px}.detail-photo,.photo-placeholder{flex:0 0 88px;width:88px;height:76px;border-radius:14px;object-fit:cover}.photo-placeholder{background:var(--primary-soft);font-size:18px}.detail-title{margin:0;font-size:19px;line-height:1.16;letter-spacing:-.025em}.detail-meta{margin-top:7px;color:var(--muted);font-size:12px;line-height:1.45}.status-pill{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;background:#e0f6e8;color:#146733;font-size:11px;font-weight:750}.theme-dark .status-pill{background:#183c2b;color:#b5edca}.detail-description{margin:13px 0;color:var(--text);font-size:13px;line-height:1.5;white-space:pre-wrap}.spot-photos{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}.spot-photos img{width:100%;height:62px;border-radius:9px;object-fit:cover}.detail-toolbar{display:flex;align-items:center;justify-content:space-between;margin:12px 0}.save-location{min-height:40px;padding:0 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--primary);font-weight:700}.ratings{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.rating-chip{padding:9px 4px;border-radius:12px;background:var(--background);text-align:center}.rating-chip b{display:block;font-size:14px}.rating-chip span{color:var(--muted);font-size:10px}.review-form{padding-top:10px;border-top:1px solid var(--border)}.review-form p{margin:0 0 8px;font-size:12px;font-weight:730}.review-form label{color:var(--muted);font-size:10px}.review-form select{width:100%;min-height:36px;margin:4px 0 7px;padding:4px 7px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text)}.review-form button,.popup-edit{width:100%;min-height:42px;border:0;border-radius:12px;background:var(--primary-soft);color:var(--primary-dark);font-weight:750}.toast{position:fixed;z-index:2000;left:50%;bottom:24px;max-width:calc(100% - 32px);padding:12px 16px;transform:translate(-50%,20px);border-radius:12px;background:#201b32;color:white;font-size:13px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.18s}.toast.show{transform:translate(-50%,0);opacity:1}.toast.error{background:#8c302c}.panel-backdrop,.about-backdrop{position:fixed;z-index:1200;inset:0;display:grid;place-items:center;padding:18px;background:#17152e99}.panel-backdrop.hidden,.about-backdrop.hidden{display:none}.panel{width:min(640px,100%);max-height:min(92dvh,860px);overflow:auto;border:1px solid var(--border);border-radius:24px;background:var(--surface);box-shadow:0 26px 90px #0005;padding:24px}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px}.panel-head h2{margin:0;font-size:23px;letter-spacing:-.04em}.panel-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.close-btn{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid var(--border);border-radius:13px;background:var(--background);font-size:21px}.field{margin-bottom:15px}.field label,.field-label{display:block;margin-bottom:7px;color:var(--text);font-size:12px;font-weight:680}.field input,.field textarea,.field select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--background);color:var(--text);outline:none}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--primary);box-shadow:0 0 0 3px #6d35f522}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.coord-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 15px;padding:11px 12px;border:1px dashed #b5aacb;border-radius:13px;background:var(--background)}.coord-row span{color:var(--muted);font-size:12px}.small-btn{min-height:42px;padding:0 12px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--primary);font-size:12px;font-weight:730}.photo-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.photo-row input{max-width:100%;min-height:42px;font-size:12px}.photo-preview{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px}.photo-preview img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}.panel-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:7px}.panel-actions button{min-height:44px;padding:0 15px;border:1px solid var(--border);border-radius:12px;background:var(--surface);font-weight:680}.panel-actions .save-btn{background:var(--primary);border-color:var(--primary);color:white}.panel-actions .delete-btn{margin-right:auto;border-color:#ecc7c2;background:#fff6f5;color:#a93e35}.about-panel{width:min(510px,100%);padding:24px;border:1px solid var(--border);border-radius:24px;background:var(--surface);box-shadow:0 26px 90px #0005}.about-panel h2{margin:0;font-size:24px;letter-spacing:-.04em}.about-panel p{color:var(--muted);font-size:14px;line-height:1.6}.about-panel a{color:var(--primary-dark)}.about-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.mobile-nav{display:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8050ff77;outline-offset:2px}.loading{position:absolute;z-index:300;top:50%;left:50%;transform:translate(-50%,-50%);padding:12px 16px;border:1px solid var(--border);border-radius:13px;background:var(--surface);box-shadow:var(--shadow);color:var(--muted);font-size:13px}#deleteBtn{margin-right:auto}
+@media(max-width:900px){.topbar{gap:14px;padding:0 18px}.brand{min-width:210px}.desktop-nav{gap:2px}.nav-button{padding:0 10px}.workspace{grid-template-columns:290px minmax(0,1fr)}.sidebar{padding:20px 14px}}
+@media(max-width:680px){#app{grid-template-rows:62px minmax(0,1fr)}.topbar{gap:10px;padding:0 13px}.brand{flex:1;min-width:0;gap:9px}.brand-icon{width:39px;height:39px;border-radius:12px}.brand-name{font-size:17px}.desktop-nav,.language-label{display:none}.header-actions{margin-left:auto}.theme-button{width:42px;height:42px}.workspace{display:block;position:relative;overflow:hidden}.map-pane{position:absolute;inset:0}.sidebar{position:absolute;z-index:500;top:12px;left:12px;right:12px;display:block;width:auto;min-height:0;max-height:none;padding:0;border:0;background:transparent;overflow:visible}.sidebar-intro,.results-heading{display:none}.search-panel{gap:7px;margin:0;padding:0}.search-wrap input{height:48px;border-radius:15px;background:var(--surface);box-shadow:var(--shadow)}.filters-button{display:block;flex:0 0 48px;width:48px;height:48px;box-shadow:var(--shadow)}.filter-panel{display:none;position:absolute;top:57px;right:0;width:min(290px,calc(100vw - 24px));margin:0;padding:13px;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}.filter-panel.open{display:grid}.filter-item{min-height:44px}.spot-list{display:none}.view-saved .spot-list{position:fixed;z-index:510;top:124px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));left:12px;display:block;padding:10px;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}.view-saved .results-heading{position:fixed;z-index:515;top:85px;right:24px;left:24px;display:flex;margin:0;padding:9px 12px;border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}.map-tools{top:73px;right:12px}.map-tool{width:44px;height:44px}.leaflet-bottom.leaflet-right .leaflet-control-zoom{margin:0 12px calc(78px + env(safe-area-inset-bottom)) 0}.leaflet-control-attribution{margin-bottom:calc(65px + env(safe-area-inset-bottom))!important;font-size:9px!important}.pick-status{top:68px;left:12px;right:12px;max-width:none;transform:none;flex-wrap:wrap;justify-content:space-between;padding:8px 10px}.pick-status span{flex:1 1 100%;font-size:11px}.pick-status button{min-height:42px;flex:1}.pick-hint{left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));text-align:center}.detail-card{left:10px;right:10px;bottom:calc(77px + env(safe-area-inset-bottom));width:auto;max-height:min(45dvh,440px);transform:none;border-radius:20px}.spot-detail{padding:14px}.detail-photo,.photo-placeholder{flex-basis:72px;width:72px;height:68px}.detail-title{font-size:17px}.detail-description{margin:10px 0;font-size:12px}.spot-photos img{height:52px}.detail-toolbar{margin:8px 0}.ratings{margin:8px 0}.rating-chip{padding:7px 3px}.review-form select{min-height:40px}.panel-backdrop,.about-backdrop{align-items:end;padding:0}.panel{width:100%;max-height:92dvh;border-radius:22px 22px 0 0;padding:19px 16px calc(18px + env(safe-area-inset-bottom))}.panel-head h2{font-size:21px}.two-col{gap:8px}.panel-actions{position:sticky;bottom:-1px;padding:10px 0 0;background:var(--surface)}.panel-actions button{flex:1}.panel-actions .delete-btn{flex:0 0 auto}.about-panel{width:100%;align-self:end;border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}.mobile-nav{position:fixed;z-index:800;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(4,1fr);height:calc(66px + env(safe-area-inset-bottom));padding:5px 8px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:var(--surface);box-shadow:0 -6px 22px #24133c12}.mobile-nav button{display:grid;align-content:center;justify-items:center;gap:2px;min-width:0;min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-size:10px;font-weight:650}.mobile-nav button span:first-child{font-size:20px;line-height:1}.mobile-nav button.active{color:var(--primary)}.mobile-nav button:hover{background:var(--primary-soft)}.toast{bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media(max-width:360px){.topbar{padding:0 10px}.brand-icon{width:35px;height:35px}.brand-name{font-size:16px}.theme-button{width:40px;height:40px}.map-tools{top:70px;right:9px}.pick-status{left:8px;right:8px;gap:6px}.pick-status button{padding:0 8px;font-size:11px}.detail-card{left:7px;right:7px}.panel{padding-right:13px;padding-left:13px}.field input,.field select,.field textarea{font-size:14px}.mobile-nav{padding-right:4px;padding-left:4px}}</style>
 </head>
 <body>
 <div id="app">
   <header class="topbar">
-    <div class="brand"><div class="brand-mark">⌖</div><div><div class="brand-name">RestroomPinpoint</div><div class="brand-tag">Find restrooms on the community map</div></div></div>
-    <div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Search places or directions" autocomplete="off"></div>
-    <button class="header-link" id="exportBtn" type="button">Export map data</button>
+    <a class="brand" href="/" aria-label="Restroom Pinpoint home"><img class="brand-icon" src="/icons/icon-32.png" alt=""><span class="brand-name">Restroom<span>Pinpoint</span></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <button id="navMap" class="nav-button active" type="button"><span aria-hidden="true">▧</span> Map</button>
+      <button id="addBtn" class="nav-button add-nav" type="button"><span aria-hidden="true">＋</span> Add Location</button>
+      <button id="navAbout" class="nav-button" type="button"><span aria-hidden="true">ⓘ</span> About</button>
+    </nav>
+    <div class="header-actions"><button id="exportBtn" class="theme-button" type="button" aria-label="Export map data" title="Export map data">⇩</button><span class="language-label">EN</span><button id="themeBtn" class="theme-button" type="button" aria-label="Switch to dark theme" aria-pressed="false">☼</button></div>
   </header>
-  <main class="map-shell"><div id="map" aria-label="Map of restrooms"></div><div id="loading" class="loading">Loading the community map…</div>
-    <div class="map-note">Shared community map · Please keep details respectful</div>
-    <div class="map-tools"><button id="locateBtn" class="tool-btn icon" title="Show my location" aria-label="Show my location">◎</button><button id="addBtn" class="tool-btn primary">＋ Add a place</button></div>
-  </main>
+  <div class="workspace" id="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="Map search and filters">
+      <div class="sidebar-intro"><p class="eyebrow">COMMUNITY MAP</p><h1>Find a restroom<br>near you</h1><p>A community map of restrooms, powered by OpenStreetMap.</p></div>
+      <div class="search-panel">
+        <label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search a place or address" autocomplete="off" aria-label="Search places"></label>
+        <button id="filtersBtn" class="filters-button" type="button" aria-label="Show filters" aria-expanded="false">☷</button>
+      </div>
+      <section id="filterPanel" class="filter-panel" aria-label="Place filters">
+        <p class="filter-heading">Filter by confirmed details</p>
+        <label class="filter-item"><input id="filterPublic" type="checkbox"> <span>Open to everyone</span></label>
+        <label class="filter-item"><input id="filterStepFree" type="checkbox"> <span>Step-free access</span></label>
+        <label class="filter-item"><input id="filterConfirmed" type="checkbox"> <span>Restroom confirmed</span></label>
+        <p class="filter-note">Unconfirmed details stay unfiltered unless you select a filter.</p>
+      </section>
+      <div class="results-heading">Places <span id="resultCount">0</span></div>
+      <div id="spotList" class="spot-list" aria-live="polite"></div>
+    </aside>
+    <main class="map-pane" id="mapPane">
+      <div id="map" aria-label="Community restroom map"></div>
+      <div id="loading" class="loading">Loading the community map…</div>
+      <div class="map-tools"><button id="locateBtn" class="map-tool" type="button" title="Show my location" aria-label="Show my location">➤</button></div>
+      <div id="pickStatus" class="pick-status hidden" role="status"><span id="pickMessage">Tap the map to select a location.</span><button id="confirmPickBtn" type="button" class="hidden">Use this location</button><button id="cancelPickBtn" type="button" class="secondary">Back to form</button></div>
+      <div id="pickHint" class="pick-hint hidden">Tap the map to choose the exact location.</div>
+      <section id="detailCard" class="detail-card hidden" aria-label="Selected restroom details"></section>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button id="mobileMap" class="active" type="button"><span aria-hidden="true">▧</span><span>Map</span></button>
+    <button id="mobileAdd" type="button"><span aria-hidden="true">＋</span><span>Add</span></button>
+    <button id="mobileSaved" type="button"><span aria-hidden="true">♡</span><span>Saved</span></button>
+    <button id="mobileAbout" type="button"><span aria-hidden="true">ⓘ</span><span>About</span></button>
+  </nav>
+</div>
+<div id="aboutBackdrop" class="about-backdrop hidden">
+  <section class="about-panel" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="about-head"><h2 id="aboutTitle">About Restroom Pinpoint</h2><button id="aboutClose" class="close-btn" type="button" aria-label="Close">×</button></div>
+    <p>A community map that helps people find restrooms and understand access before they arrive. Places, descriptions, photos and feedback are shared publicly.</p>
+    <p>Map tiles are provided by OpenStreetMap. Please keep location notes respectful and do not post private entry codes or personal information.</p>
+    <p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a></p>
+  </section>
 </div>
 <div id="backdrop" class="panel-backdrop hidden">
   <section class="panel" role="dialog" aria-modal="true" aria-labelledby="formTitle">
@@ -44,18 +85,20 @@
 <script>
 (() => {
   const map = L.map('map', { zoomControl: false }).setView([52.52, 13.405], 13);
-  L.control.zoom({ position: 'bottomleft' }).addTo(map);
+  L.control.zoom({ position: 'bottomright' }).addTo(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
   const $ = (id) => document.getElementById(id);
-  const KEY = 'toitoi-owner-keys-v1', REVIEWER_KEY = 'toitoi-reviewer-v1', VIEW_KEY = 'toitoi-map-view-v1';
+  const KEY = 'toitoi-owner-keys-v1', REVIEWER_KEY = 'toitoi-reviewer-v1', VIEW_KEY = 'toitoi-map-view-v1', SAVED_KEY = 'restroompinpoint-saved-v1';
   const readJson = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } };
   const owners = readJson(KEY, {});
+  const savedIds = new Set(readJson(SAVED_KEY, []));
   const token = () => { const bytes = crypto.getRandomValues(new Uint8Array(32)); return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join(''); };
   let reviewerToken = localStorage.getItem(REVIEWER_KEY); if (!reviewerToken) { reviewerToken = token(); localStorage.setItem(REVIEWER_KEY, reviewerToken); }
   const view = readJson(VIEW_KEY, null); if (view?.center && view.zoom) map.setView(view.center, view.zoom);
   map.on('moveend', () => localStorage.setItem(VIEW_KEY, JSON.stringify({ center: map.getCenter(), zoom: map.getZoom() })));
-  let spots = [], markers = [], draftCoords = null, editingId = null, selectedPhotos = [], pickMode = false, toastTimer;
-  const markerIcon = L.divIcon({ className: '', html: '<div class="pin"><span>⌖</span></div>', iconSize: [34, 40], iconAnchor: [17, 38], popupAnchor: [0, -37] });
+  let spots = [], markers = [], draftCoords = null, pickOriginalCoords = null, draftMarker = null, userMarker = null, editingId = null, selectedPhotos = [], pickMode = false, activeView = 'map', selectedSpotId = null, saving = false, toastTimer;
+  const previewIcon = L.divIcon({ className: '', html: '<span class="draft-pin"></span>', iconSize: [34, 34], iconAnchor: [17, 17] });
+  const userIcon = L.divIcon({ className: '', html: '<span class="user-dot"></span>', iconSize: [19, 19], iconAnchor: [9, 9] });
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   const labels = { access: { public:'Open to everyone', semi:'Ask staff / small purchase', private:'Staff or residents only', unknown:'Access not confirmed' }, toilet:{ yes:'Restroom on site', no:'Entrance or route only', maybe:'Restroom not confirmed' }, step:{ yes:'Step-free access', no:'Steps on route', unknown:'Step-free access not confirmed' } };
   function showToast(message, error=false) { const el=$('toast'); el.textContent=message; el.classList.toggle('error',error); el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),3000); }
@@ -63,48 +106,193 @@
   function mean(reviews, key) { if (!reviews?.length) return null; return (reviews.reduce((n,r)=>n+Number(r[key]||0),0)/reviews.length).toFixed(1); }
   function popupHtml(p) {
     const n=p.reviews?.length||0, avg=(key)=>mean(p.reviews,key);
-    const rating=(key,label)=>`<div class="rating-chip"><b>${avg(key)?'★ '+avg(key):'—'}</b><span>${label}</span></div>`;
-    const photos=(p.photos||[]).slice(0,4).map((src,i)=>`<a href="${esc(src)}" target="_blank" rel="noreferrer"><img src="${esc(src)}" alt="Photo ${i+1}" loading="lazy"></a>`).join('');
-    return `<div><div class="spot-title">${esc(p.title)}</div><div class="spot-meta">${esc(labels.access[p.access]||labels.access.unknown)} · ${esc(labels.toilet[p.hasToilet]||labels.toilet.maybe)}<br>${esc(labels.step[p.stepFree]||labels.step.unknown)}</div>${p.desc?`<div class="spot-desc">${esc(p.desc)}</div>`:''}${photos?`<div class="spot-photos">${photos}</div>`:''}<div class="ratings">${rating('cleanliness','Cleanliness')}${rating('accessibility','Access')}${rating('overall','Overall')}</div><div class="spot-meta">${n?`${n} ${n===1?'review':'reviews'}`:'No reviews yet'}</div><form class="review-form" data-review="${esc(p.id)}"><p>Leave feedback</p><div class="two-col"><label>Cleanliness<select name="cleanliness"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label><label>Accessibility<select name="accessibility"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label></div><label>Overall<select name="overall"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label><button type="submit">Send feedback</button></form>${owners[p.id]?`<button class="popup-edit" data-edit="${esc(p.id)}">Edit this place</button>`:''}</div>`;
+    const rating=(key,label)=>'<div class="rating-chip"><b>'+(avg(key)?'★ '+avg(key):'—')+'</b><span>'+label+'</span></div>';
+    const photos=(p.photos||[]).slice(0,4).map((src,i)=>'<a href="'+esc(src)+'" target="_blank" rel="noreferrer"><img src="'+esc(src)+'" alt="Photo '+(i+1)+'" loading="lazy"></a>').join('');
+    const hero=p.photos?.[0]?'<img class="detail-photo" src="'+esc(p.photos[0])+'" alt="Photo of '+esc(p.title)+'">':'<div class="photo-placeholder" aria-hidden="true">WC</div>';
+    const saved=savedIds.has(p.id);
+    return '<article class="spot-detail"><div class="detail-top">'+hero+'<div><h2 class="detail-title">'+esc(p.title)+'</h2><div class="detail-meta">'+esc(labels.access[p.access]||labels.access.unknown)+'<br>'+esc(labels.toilet[p.hasToilet]||labels.toilet.maybe)+' · '+esc(labels.step[p.stepFree]||labels.step.unknown)+'</div></div></div>'
+      +(p.desc?'<p class="detail-description">'+esc(p.desc)+'</p>':'')
+      +(photos?'<div class="spot-photos">'+photos+'</div>':'')
+      +'<div class="detail-toolbar"><span class="detail-meta">'+(n?n+' '+(n===1?'review':'reviews'):'No reviews yet')+'</span><button type="button" class="save-location" data-save="'+esc(p.id)+'" aria-pressed="'+saved+'">'+(saved?'♥ Saved':'♡ Save place')+'</button></div>'
+      +'<div class="ratings">'+rating('cleanliness','Cleanliness')+rating('accessibility','Access')+rating('overall','Overall')+'</div>'
+      +'<form class="review-form" data-review="'+esc(p.id)+'"><p>Leave feedback</p><div class="two-col"><label>Cleanliness<select name="cleanliness"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label><label>Accessibility<select name="accessibility"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label></div><label>Overall<select name="overall"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label><button type="submit">Send feedback</button></form>'
+      +(owners[p.id]?'<button type="button" class="popup-edit" data-edit="'+esc(p.id)+'">Edit this place</button>':'')
+      +'</article>';
+  }
+  function bindSpotDetails(root,p) {
+    const form=root.querySelector('form[data-review]');
+    form?.addEventListener('submit',async(event)=>{
+      event.preventDefault();
+      const data=Object.fromEntries(new FormData(form)); data.reviewerToken=reviewerToken;
+      try {
+        const updated=await api('/api/spots/'+encodeURIComponent(p.id)+'/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+        spots=spots.map(s=>s.id===updated.id?updated:s); render(); showToast('Thanks, your feedback was saved.');
+      } catch(err) { showToast(err.message,true); }
+    });
+    root.querySelector('[data-save]')?.addEventListener('click',()=>toggleSaved(p.id));
+    root.querySelector('[data-edit]')?.addEventListener('click',()=>openEditor(spots.find(s=>s.id===p.id)));
+  }
+  function showSpot(p) {
+    if(!p)return;
+    selectedSpotId=p.id;
+    const card=$('detailCard');
+    card.innerHTML='<button type="button" class="detail-close" aria-label="Close place details">×</button>'+popupHtml(p);
+    card.classList.remove('hidden');
+    card.querySelector('.detail-close').addEventListener('click',()=>{selectedSpotId=null;card.classList.add('hidden');});
+    bindSpotDetails(card,p);
+  }
+  function toggleSaved(id) {
+    if(savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+    localStorage.setItem(SAVED_KEY,JSON.stringify([...savedIds]));
+    render(); showToast(savedIds.has(id)?'Place saved on this device.':'Place removed from Saved.');
+  }
+  function setActiveView(view) {
+    activeView=view;
+    document.body.classList.toggle('view-saved',view==='saved');
+    for(const id of ['navMap','mobileMap']) $(id)?.classList.toggle('active',view==='map');
+    $('mobileSaved').classList.toggle('active',view==='saved');
+    render();
   }
   function render() {
     markers.forEach((m)=>m.remove()); markers=[];
     const q=$('search').value.trim().toLowerCase();
-    for (const p of spots) {
-      if (q && !`${p.title} ${p.desc||''}`.toLowerCase().includes(q)) continue;
-      const marker=L.marker([p.lat,p.lng],{icon:markerIcon}).addTo(map).bindPopup(popupHtml(p),{maxWidth:320});
-      marker.on('popupopen',(e)=>{
-        const form=e.popup.getElement().querySelector('form[data-review]');
-        form?.addEventListener('submit',async(event)=>{ event.preventDefault(); const data=Object.fromEntries(new FormData(form)); data.reviewerToken=reviewerToken; try { const updated=await api(`/api/spots/${encodeURIComponent(p.id)}/reviews`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); spots=spots.map(s=>s.id===updated.id?updated:s); render(); showToast('Thanks, your feedback was saved.'); } catch(err){showToast(err.message,true);} });
-        e.popup.getElement().querySelector('[data-edit]')?.addEventListener('click',()=>openEditor(spots.find(s=>s.id===p.id)));
-      });
+    let visible=spots.filter((p)=>{
+      if(q&&!((p.title+' '+(p.desc||'')).toLowerCase().includes(q)))return false;
+      if($('filterPublic').checked&&p.access!=='public')return false;
+      if($('filterStepFree').checked&&p.stepFree!=='yes')return false;
+      if($('filterConfirmed').checked&&p.hasToilet!=='yes')return false;
+      if(activeView==='saved'&&!savedIds.has(p.id))return false;
+      return true;
+    });
+    $('resultCount').textContent=String(visible.length);
+    $('spotList').innerHTML=visible.length?visible.map((p)=>{
+      const symbol=p.stepFree==='yes'?'♿':'WC';
+      const subtitle=(labels.access[p.access]||labels.access.unknown)+' · '+(labels.step[p.stepFree]||labels.step.unknown);
+      return '<button type="button" class="spot-row" data-open="'+esc(p.id)+'"><span class="spot-row-icon" aria-hidden="true">'+symbol+'</span><span class="spot-row-copy"><span class="spot-row-title">'+esc(p.title)+(savedIds.has(p.id)?'　♥':'')+'</span><span class="spot-row-meta">'+esc(subtitle)+'</span></span></button>';
+    }).join(''):'<div class="empty-state">'+(activeView==='saved'?'Places you save on this device will appear here.':'No places match these filters yet.')+'</div>';
+    for(const p of visible) {
+      const accessible=p.stepFree==='yes', selected=p.id===selectedSpotId;
+      const icon=L.divIcon({className:'rp-marker-icon',html:'<span class="rp-pin'+(accessible?' is-accessible':'')+(selected?' is-active':'')+'"><span>'+(accessible?'♿':'WC')+'</span></span>',iconSize:[40,45],iconAnchor:[20,42]});
+      const marker=L.marker([p.lat,p.lng],{icon,title:p.title,alt:p.title,keyboard:true}).addTo(map);
+      marker.on('click',()=>{map.panTo([p.lat,p.lng]);showSpot(p);});
       markers.push(marker);
     }
     $('loading').classList.add('hidden');
+    if(selectedSpotId){const selected=spots.find((p)=>p.id===selectedSpotId);if(selected)showSpot(selected);else{$('detailCard').classList.add('hidden');selectedSpotId=null;}}
   }
   async function loadSpots() { try { spots=await api('/api/spots'); render(); await migrateLegacy(); } catch(err) { $('loading').textContent='The map could not connect. Check your connection and refresh.'; showToast(err.message,true); } }
   function openEditor(spot=null) {
     editingId=spot?.id||null; draftCoords=spot?{lat:spot.lat,lng:spot.lng}:null; selectedPhotos=(spot?.photos||[]).slice();
     $('formTitle').textContent=spot?'Edit place':'Add a place'; $('formSubtitle').textContent=spot?'Update the place details for everyone.':'Help someone find a restroom nearby.';
     $('title').value=spot?.title||''; $('access').value=spot?.access||'unknown'; $('hasToilet').value=spot?.hasToilet||'maybe'; $('stepFree').value=spot?.stepFree||'unknown'; $('desc').value=spot?.desc||'';
-    $('coords').textContent=draftCoords?`${draftCoords.lat.toFixed(5)}, ${draftCoords.lng.toFixed(5)}`:'Choose a point on the map'; $('saveBtn').textContent=spot?'Save changes':'Publish place'; $('photos').value=''; $('photoPreview').innerHTML='';
+    $('coords').textContent=draftCoords?draftCoords.lat.toFixed(5)+', '+draftCoords.lng.toFixed(5):'Choose a point on the map';
+    $('saveBtn').textContent=spot?'Save changes':'Publish place'; $('photos').value=''; $('photoPreview').innerHTML='';
     selectedPhotos.forEach((url)=>{const img=document.createElement('img');img.src=url;$('photoPreview').appendChild(img);});
-    $('deleteBtn')?.remove(); if(spot){const b=document.createElement('button');b.type='button';b.id='deleteBtn';b.className='delete-btn';b.textContent='Delete place';b.onclick=()=>deleteSpot(spot);$('spotForm').querySelector('.panel-actions').prepend(b);}
+    $('deleteBtn')?.remove();
+    if(spot){const button=document.createElement('button');button.type='button';button.id='deleteBtn';button.className='delete-btn';button.textContent='Delete place';button.onclick=()=>deleteSpot(spot);$('spotForm').querySelector('.panel-actions').prepend(button);}
     $('backdrop').classList.remove('hidden'); setTimeout(()=>$('title').focus(),80);
   }
-  function closeEditor(){ $('backdrop').classList.add('hidden'); pickMode=false; }
-  $('addBtn').addEventListener('click',()=>openEditor()); $('closeBtn').addEventListener('click',closeEditor); $('cancelBtn').addEventListener('click',closeEditor);
+  function updateDraftMarker() {
+    if(!draftCoords){if(draftMarker){map.removeLayer(draftMarker);draftMarker=null;}return;}
+    if(draftMarker)draftMarker.setLatLng([draftCoords.lat,draftCoords.lng]);
+    else draftMarker=L.marker([draftCoords.lat,draftCoords.lng],{icon:previewIcon,keyboard:false,zIndexOffset:1000}).addTo(map);
+  }
+  function stopPicking() {
+    pickMode=false; $('mapPane').classList.remove('is-picking'); $('pickStatus').classList.add('hidden'); $('pickHint').classList.add('hidden');
+  }
+  function beginPicking() {
+    pickOriginalCoords=draftCoords?{...draftCoords}:null; pickMode=true;
+    $('backdrop').classList.add('hidden'); $('mapPane').classList.add('is-picking');
+    $('pickStatus').classList.remove('hidden'); $('pickHint').classList.remove('hidden');
+    $('pickMessage').textContent='Tap the map to select the restroom location.';
+    $('confirmPickBtn').classList.add('hidden');
+  }
+  function cancelPicking() {
+    draftCoords=pickOriginalCoords?{...pickOriginalCoords}:null; pickOriginalCoords=null;
+    updateDraftMarker(); $('coords').textContent=draftCoords?draftCoords.lat.toFixed(5)+', '+draftCoords.lng.toFixed(5):'Choose a point on the map';
+    stopPicking(); $('backdrop').classList.remove('hidden');
+  }
+  function confirmPicking() {
+    if(!draftCoords){showToast('Tap the map to select a location first.',true);return;}
+    pickOriginalCoords=null; stopPicking(); $('backdrop').classList.remove('hidden');
+  }
+  function closeEditor() {
+    stopPicking(); $('backdrop').classList.add('hidden'); pickOriginalCoords=null; draftCoords=null; editingId=null; selectedPhotos=[];
+    if(draftMarker){map.removeLayer(draftMarker);draftMarker=null;}
+  }
+  function showAbout(){ $('aboutBackdrop').classList.remove('hidden'); }
+  function closeAbout(){ $('aboutBackdrop').classList.add('hidden'); }
+  $('addBtn').addEventListener('click',()=>openEditor());
+  $('mobileAdd').addEventListener('click',()=>{setActiveView('map');openEditor();});
+  $('navMap').addEventListener('click',()=>setActiveView('map'));
+  $('mobileMap').addEventListener('click',()=>setActiveView('map'));
+  $('mobileSaved').addEventListener('click',()=>setActiveView('saved'));
+  $('navAbout').addEventListener('click',showAbout); $('mobileAbout').addEventListener('click',showAbout);
+  $('aboutClose').addEventListener('click',closeAbout);
+  $('aboutBackdrop').addEventListener('click',(e)=>{if(e.target===$('aboutBackdrop'))closeAbout();});
+  $('closeBtn').addEventListener('click',closeEditor); $('cancelBtn').addEventListener('click',closeEditor);
   $('backdrop').addEventListener('click',(e)=>{if(e.target===$('backdrop'))closeEditor();});
-  $('pickBtn').addEventListener('click',()=>{pickMode=true;$('backdrop').classList.add('hidden');showToast('Tap the map to place the pin.');});
-  map.on('click',(e)=>{if(!pickMode)return;draftCoords={lat:e.latlng.lat,lng:e.latlng.lng};pickMode=false;$('coords').textContent=`${draftCoords.lat.toFixed(5)}, ${draftCoords.lng.toFixed(5)}`;$('backdrop').classList.remove('hidden');});
+  $('pickBtn').addEventListener('click',beginPicking);
+  $('confirmPickBtn').addEventListener('click',confirmPicking);
+  $('cancelPickBtn').addEventListener('click',cancelPicking);
+  $('filtersBtn').addEventListener('click',()=>{
+    const open=$('filterPanel').classList.toggle('open');
+    $('filtersBtn').setAttribute('aria-expanded',String(open));
+  });
+  for(const id of ['filterPublic','filterStepFree','filterConfirmed']) $(id).addEventListener('change',render);
+  $('themeBtn').addEventListener('click',()=>{
+    const dark=!document.documentElement.classList.contains('theme-dark');
+    document.documentElement.classList.toggle('theme-dark',dark);
+    localStorage.setItem('restroompinpoint-theme',dark?'dark':'light');
+    $('themeBtn').textContent=dark?'☾':'☼'; $('themeBtn').setAttribute('aria-pressed',String(dark));
+    $('themeBtn').setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+  });
+  if(localStorage.getItem('restroompinpoint-theme')==='dark'){
+    document.documentElement.classList.add('theme-dark'); $('themeBtn').textContent='☾'; $('themeBtn').setAttribute('aria-pressed','true'); $('themeBtn').setAttribute('aria-label','Switch to light theme');
+  }
+  $('spotList').addEventListener('click',(e)=>{
+    const row=e.target.closest('[data-open]'); if(!row)return;
+    const p=spots.find((s)=>s.id===row.dataset.open); if(!p)return;
+    setActiveView('map'); map.setView([p.lat,p.lng],Math.max(map.getZoom(),16)); showSpot(p);
+  });
+  $('map').addEventListener('touchstart',()=>{},{passive:true});
+  map.on('click',(e)=>{
+    if(!pickMode)return;
+    draftCoords={lat:e.latlng.lat,lng:e.latlng.lng}; updateDraftMarker();
+    $('pickMessage').textContent='Selected '+draftCoords.lat.toFixed(5)+', '+draftCoords.lng.toFixed(5)+'. Confirm to return to your form.';
+    $('confirmPickBtn').classList.remove('hidden');
+  });
   $('photos').addEventListener('change',()=>{const files=Array.from($('photos').files||[]);if(files.length+selectedPhotos.length>4){showToast('Choose up to 4 photos in total.',true);$('photos').value='';return;}for(const file of files){if(file.size>5*1024*1024){showToast('Each photo must be 5 MB or smaller.',true);$('photos').value='';return;}selectedPhotos.push(file);const img=document.createElement('img');img.src=URL.createObjectURL(file);$('photoPreview').appendChild(img);}});
-  $('spotForm').addEventListener('submit',async(e)=>{e.preventDefault();if(!draftCoords){showToast('Pick the place on the map first.',true);return;}const form=new FormData();for(const key of ['title','access','hasToilet','stepFree','desc'])form.append(key,$(key).value);form.append('lat',draftCoords.lat);form.append('lng',draftCoords.lng);const ownerToken=editingId?owners[editingId]:token();form.append('ownerToken',ownerToken);selectedPhotos.filter(x=>typeof x==='string').forEach(url=>form.append('keepPhotos',url));selectedPhotos.filter(x=>x instanceof File).forEach(f=>form.append('photos',f));const save=$('saveBtn');save.disabled=true;save.textContent='Saving…';try{const url=editingId?`/api/spots/${encodeURIComponent(editingId)}`:'/api/spots';const spot=await api(url,{method:editingId?'PUT':'POST',body:form});if(!editingId){owners[spot.id]=ownerToken;localStorage.setItem(KEY,JSON.stringify(owners));}spots=editingId?spots.map(s=>s.id===spot.id?spot:s):[...spots,spot];render();closeEditor();map.setView([spot.lat,spot.lng],Math.max(map.getZoom(),16));showToast(editingId?'Place updated.':'Place added to the community map.');}catch(err){showToast(err.message,true);}finally{save.disabled=false;save.textContent=editingId?'Save changes':'Publish place';}});
+  $('spotForm').addEventListener('submit',async(e)=>{
+    e.preventDefault(); if(saving)return;
+    if(!draftCoords){showToast('Pick the place on the map first.',true);return;}
+    const form=new FormData();
+    for(const key of ['title','access','hasToilet','stepFree','desc'])form.append(key,$(key).value);
+    form.append('lat',draftCoords.lat); form.append('lng',draftCoords.lng);
+    const isEdit=Boolean(editingId), currentId=editingId, ownerToken=isEdit?owners[currentId]:token();
+    form.append('ownerToken',ownerToken);
+    selectedPhotos.filter((x)=>typeof x==='string').forEach((url)=>form.append('keepPhotos',url));
+    selectedPhotos.filter((x)=>x instanceof File).forEach((file)=>form.append('photos',file));
+    const save=$('saveBtn'); saving=true; save.disabled=true; save.textContent='Saving…';
+    try {
+      const url=isEdit?'/api/spots/'+encodeURIComponent(currentId):'/api/spots';
+      const spot=await api(url,{method:isEdit?'PUT':'POST',body:form});
+      if(!isEdit){owners[spot.id]=ownerToken;localStorage.setItem(KEY,JSON.stringify(owners));}
+      spots=isEdit?spots.map((item)=>item.id===spot.id?spot:item):[...spots,spot];
+      if(draftMarker){map.removeLayer(draftMarker);draftMarker=null;}
+      closeEditor(); setActiveView('map'); render(); map.setView([spot.lat,spot.lng],Math.max(map.getZoom(),16));
+      showToast(isEdit?'Place updated.':'Place added to the community map.');
+    } catch(err) { showToast(err.message,true); }
+    finally { saving=false; save.disabled=false; save.textContent=isEdit?'Save changes':'Publish place'; }
+  });
   async function deleteSpot(spot){if(!confirm(`Delete “${spot.title}” from the map?`))return;try{await api(`/api/spots/${encodeURIComponent(spot.id)}`,{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({ownerToken:owners[spot.id]})});delete owners[spot.id];localStorage.setItem(KEY,JSON.stringify(owners));spots=spots.filter(s=>s.id!==spot.id);render();closeEditor();showToast('Place deleted.');}catch(err){showToast(err.message,true);}}
   $('search').addEventListener('input',render);
-  $('locateBtn').addEventListener('click',()=>{if(!navigator.geolocation){showToast('Location is not available in this browser.',true);return;}navigator.geolocation.getCurrentPosition(({coords})=>{map.setView([coords.latitude,coords.longitude],16);L.circle([coords.latitude,coords.longitude],{radius:coords.accuracy,color:'#176d52'}).addTo(map);},()=>showToast('Could not get your location.',true),{enableHighAccuracy:true,timeout:10000});});
+  window.addEventListener('resize',()=>map.invalidateSize());
+  setTimeout(()=>map.invalidateSize(),100);
+  $('locateBtn').addEventListener('click',()=>{if(!navigator.geolocation){showToast('Location is not available in this browser.',true);return;}navigator.geolocation.getCurrentPosition(({coords})=>{const point=[coords.latitude,coords.longitude];map.setView(point,16);if(userMarker)userMarker.setLatLng(point);else userMarker=L.marker(point,{icon:userIcon,keyboard:false,zIndexOffset:1200}).addTo(map);},()=>showToast('Could not get your location. Check location permissions and try again.',true),{enableHighAccuracy:true,timeout:10000});});
   $('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(spots,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='restroompinpoint-map.json';a.click();URL.revokeObjectURL(a.href);});
   async function migrateLegacy(){const raw=localStorage.getItem('toiletMapPoints/leaflet-v1');if(!raw||localStorage.getItem('toitoi-legacy-migrated'))return;let old;try{old=JSON.parse(raw);}catch{return;}if(!Array.isArray(old)||!old.length)return;if(!confirm(`This browser has ${old.length} locally saved place(s) from the earlier version. Add them to the shared map?`)){localStorage.setItem('toitoi-legacy-migrated','1');return;}let done=0;for(const p of old){try{const f=new FormData();f.append('title',p.title||'Restroom');f.append('lat',p.lat);f.append('lng',p.lng);f.append('access',({public:'public',semi:'semi',private:'private',unknown:'unknown'})[p.status]||'unknown');f.append('hasToilet',p.hasToilet||'maybe');f.append('stepFree','unknown');f.append('desc',p.desc||'');const ownerToken=token();f.append('ownerToken',ownerToken);for(const data of (p.photos||[]).slice(0,4)){if(typeof data!=='string'||!data.startsWith('data:image/'))continue;const blob=await(await fetch(data)).blob();if(blob.size<=5*1024*1024)f.append('photos',blob,`legacy-${done}.jpg`);}const saved=await api('/api/spots',{method:'POST',body:f});owners[saved.id]=ownerToken;done++;}catch{}}localStorage.setItem(KEY,JSON.stringify(owners));localStorage.setItem('toitoi-legacy-migrated','1');spots=await api('/api/spots');render();showToast(`${done} of ${old.length} old place(s) added to the map.`);}
-  window.addEventListener('keydown',(e)=>{if(e.key==='Escape')closeEditor();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('search').focus();}});
+  window.addEventListener('keydown',(e)=>{if(e.key==='Escape'){if(pickMode)cancelPicking();else if(!$('aboutBackdrop').classList.contains('hidden'))closeAbout();else closeEditor();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('search').focus();}});
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(()=>{}));
   loadSpots();
 })();
