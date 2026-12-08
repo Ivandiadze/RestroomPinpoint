@@ -132,13 +132,19 @@
     root.querySelector('[data-save]')?.addEventListener('click',()=>toggleSaved(p.id));
     root.querySelector('[data-edit]')?.addEventListener('click',()=>openEditor(spots.find(s=>s.id===p.id)));
   }
+  function closeSpotDetails() {
+    if(!selectedSpotId)return;
+    selectedSpotId=null;
+    $('detailCard').classList.add('hidden');
+    render();
+  }
   function showSpot(p) {
     if(!p)return;
     selectedSpotId=p.id;
     const card=$('detailCard');
     card.innerHTML='<button type="button" class="detail-close" aria-label="Close place details">×</button>'+popupHtml(p);
     card.classList.remove('hidden');
-    card.querySelector('.detail-close').addEventListener('click',()=>{selectedSpotId=null;card.classList.add('hidden');});
+    card.querySelector('.detail-close').addEventListener('click',closeSpotDetails);
     bindSpotDetails(card,p);
   }
   function toggleSaved(id) {
@@ -231,7 +237,7 @@
   $('aboutClose').addEventListener('click',closeAbout);
   $('aboutBackdrop').addEventListener('click',(e)=>{if(e.target===$('aboutBackdrop'))closeAbout();});
   $('closeBtn').addEventListener('click',closeEditor); $('cancelBtn').addEventListener('click',closeEditor);
-  $('backdrop').addEventListener('click',(e)=>{if(e.target===$('backdrop'))closeEditor();});
+  $('backdrop').addEventListener('pointerdown',(e)=>{if(e.target===$('backdrop'))closeEditor();});
   $('pickBtn').addEventListener('click',beginPicking);
   $('confirmPickBtn').addEventListener('click',confirmPicking);
   $('cancelPickBtn').addEventListener('click',cancelPicking);
@@ -257,7 +263,8 @@
   });
   $('map').addEventListener('touchstart',()=>{},{passive:true});
   map.on('click',(e)=>{
-    if(!pickMode)return;
+    if(e.originalEvent?.target?.closest?.('#detailCard'))return;
+    if(!pickMode){closeSpotDetails();return;}
     draftCoords={lat:e.latlng.lat,lng:e.latlng.lng}; updateDraftMarker();
     $('pickMessage').textContent='Selected '+draftCoords.lat.toFixed(5)+', '+draftCoords.lng.toFixed(5)+'. Confirm to return to your form.';
     $('confirmPickBtn').classList.remove('hidden');
