@@ -4,6 +4,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { moderation } from './moderation.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -29,7 +30,7 @@ const writeStore = (store) => {
   fs.renameSync(tmp, storeFile);
 };
 const hash = (value) => crypto.createHash('sha256').update(value).digest('hex');
-const publicSpot = ({ ownerHash, ...spot }) => ({
+const publicSpot = ({ ownerHash, moderation: _moderation, ...spot }) => ({
   ...spot,
   reviews: (spot.reviews || []).map(({ reviewerHash, ...review }) => review),
 });
@@ -46,6 +47,9 @@ const limiter = (max, windowMs) => {
 };
 const writeLimit = limiter(30, 60 * 60 * 1000);
 const reviewLimit = limiter(60, 60 * 60 * 1000);
+const mod = moderation({ key: process.env.MODERATOR_KEY, origin: process.env.MODERATOR_ORIGIN, limitLogin: limiter(8, 60 * 1000) });
+mod.register(app);
+const listed = (spot) => !spot.moderation?.removedAt;
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, uploadsDir),
@@ -59,10 +63,16 @@ const upload = multer({
   limits: { files: 4, fileSize: 5 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => ['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.mimetype) ? cb(null, true) : cb(new Error('Use a JPG, PNG, WebP, or GIF image.')),
 });
-app.use('/uploads', express.static(uploadsDir, { maxAge: '7d', immutable: true, fallthrough: false }));
+app.use('/uploads', (req, res, next) => {
+  let asset;
+  try { asset = '/uploads/' + decodeURIComponent(req.path).split('/').filter(Boolean).join('/'); }
+  catch { return res.sendStatus(400); }
+  if (!readStore().spots.some((spot) => listed(spot) && spot.photos?.includes(asset))) return res.sendStatus(404);
+  next();
+}, express.static(uploadsDir, { maxAge: '0', fallthrough: false }));
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
-app.get('/api/spots', (_req, res) => res.json(readStore().spots.map(publicSpot)));
+app.get('/api/spots', (_req, res) => res.json(readStore().spots.filter(listed).map(publicSpot)));
 
 function parseSpot(body, files, existing = null) {
   const lat = Number(body.lat), lng = Number(body.lng);
@@ -100,14 +110,17 @@ app.post('/api/spots', writeLimit, upload.array('photos', 4), (req, res) => {
 app.put('/api/spots/:id', writeLimit, upload.array('photos', 4), (req, res) => {
   const store = readStore();
   const index = store.spots.findIndex((spot) => spot.id === req.params.id);
-  if (index < 0) return res.status(404).json({ error: 'Spot not found.' });
+  if (index < 0 || !listed(store.spots[index])) {
+    (req.files || []).forEach((f) => fs.rmSync(f.path, { force: true }));
+    return res.status(404).json({ error: 'Spot not found.' });
+  }
   const old = store.spots[index];
   if (!req.body.ownerToken || hash(String(req.body.ownerToken)) !== old.ownerHash) {
     (req.files || []).forEach((f) => fs.rmSync(f.path, { force: true }));
     return res.status(403).json({ error: 'Only the person who added this spot can edit it from their device.' });
   }
   try {
-    const next = { ...parseSpot(req.body, req.files, old), ownerHash: old.ownerHash };
+    const next = { ...old, ...parseSpot(req.body, req.files, old) };
     for (const url of old.photos || []) if (!next.photos.includes(url)) fs.rmSync(path.join(uploadsDir, path.basename(url)), { force: true });
     store.spots[index] = next;
     writeStore(store);
@@ -121,7 +134,7 @@ app.put('/api/spots/:id', writeLimit, upload.array('photos', 4), (req, res) => {
 app.delete('/api/spots/:id', writeLimit, (req, res) => {
   const store = readStore();
   const spot = store.spots.find((item) => item.id === req.params.id);
-  if (!spot) return res.status(404).json({ error: 'Spot not found.' });
+  if (!spot || !listed(spot)) return res.status(404).json({ error: 'Spot not found.' });
   if (!req.body?.ownerToken || hash(String(req.body.ownerToken)) !== spot.ownerHash) return res.status(403).json({ error: 'Only the person who added this spot can delete it from their device.' });
   store.spots = store.spots.filter((item) => item.id !== spot.id);
   for (const url of spot.photos || []) fs.rmSync(path.join(uploadsDir, path.basename(url)), { force: true });
@@ -132,7 +145,7 @@ app.delete('/api/spots/:id', writeLimit, (req, res) => {
 app.post('/api/spots/:id/reviews', reviewLimit, (req, res) => {
   const store = readStore();
   const spot = store.spots.find((item) => item.id === req.params.id);
-  if (!spot) return res.status(404).json({ error: 'Spot not found.' });
+  if (!spot || !listed(spot)) return res.status(404).json({ error: 'Spot not found.' });
   const reviewerToken = String(req.body?.reviewerToken || '');
   if (reviewerToken.length < 24 || reviewerToken.length > 200) return res.status(400).json({ error: 'Could not save your feedback. Please refresh and try again.' });
   const fields = ['cleanliness', 'accessibility', 'overall'];
@@ -149,6 +162,38 @@ app.post('/api/spots/:id/reviews', reviewLimit, (req, res) => {
   writeStore(store);
   res.json(publicSpot(spot));
 });
+
+
+app.post('/api/moderation/spots', ...mod.mutation, writeLimit, upload.array('photos', 4), (req, res) => {
+  try {
+    const store = readStore();
+    const spot = { ...parseSpot(req.body, req.files), createdByModerator: true };
+    store.spots.push(spot);
+    (store.moderationLog ||= []).push({ actor: 'site-owner', action: 'add', spotId: spot.id, at: Date.now() });
+    writeStore(store);
+    res.status(201).json(publicSpot(spot));
+  } catch (error) {
+    (req.files || []).forEach((file) => fs.rmSync(file.path, { force: true }));
+    res.status(400).json({ error: error.message || 'Invalid spot.' });
+  }
+});
+
+function setVisibility(visible) {
+  return (req, res) => {
+    const store = readStore();
+    const spot = store.spots.find(item => item.id === req.params.id);
+    if (!spot || listed(spot) === visible) return res.status(404).json({ error: 'Spot not found.' });
+    const at = Date.now();
+    if (visible) delete spot.moderation;
+    else spot.moderation = { removedAt: at };
+    (store.moderationLog ||= []).push({ actor: 'site-owner', action: visible ? 'restore' : 'remove', spotId: spot.id, at });
+    writeStore(store);
+    res.status(204).end();
+  };
+}
+
+app.delete('/api/moderation/spots/:id', ...mod.mutation, setVisibility(false));
+app.post('/api/moderation/spots/:id/restore', ...mod.mutation, setVisibility(true));
 
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 app.use((error, _req, res, _next) => {

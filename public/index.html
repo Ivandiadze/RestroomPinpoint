@@ -60,6 +60,12 @@
     <div class="about-head"><h2 id="aboutTitle">About Restroom Pinpoint</h2><button id="aboutClose" class="close-btn" type="button" aria-label="Close">×</button></div>
     <p>A community map that helps people find restrooms and understand access before they arrive. Places, descriptions, photos and feedback are shared publicly.</p>
     <p>Map tiles are provided by OpenStreetMap. Please keep location notes respectful and do not post private entry codes or personal information.</p>
+    <details id="moderatorControls" class="hidden"><summary>Site owner moderation</summary>
+      <form id="moderatorForm"><label for="moderatorKey">Owner key</label>
+      <input id="moderatorKey" type="password" maxlength="64" required autocomplete="off">
+      <button type="submit">Sign in</button></form>
+      <button id="moderatorLogout" class="hidden" type="button">Sign out of moderation</button>
+    </details>
     <p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a></p>
   </section>
 </div>
@@ -104,6 +110,44 @@
   function showToast(message, error=false) { const el=$('toast'); el.textContent=message; el.classList.toggle('error',error); el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),3000); }
   async function api(url, options={}) { const res=await fetch(url,options); if (!res.ok) { let message='Could not complete the request.'; try { message=(await res.json()).error || message; } catch {} throw new Error(message); } return res.status===204 ? null : res.json(); }
   function mean(reviews, key) { if (!reviews?.length) return null; return (reviews.reduce((n,r)=>n+Number(r[key]||0),0)/reviews.length).toFixed(1); }
+  let moderator = false, editorAsModerator = false;
+  function setModerator(active) {
+    moderator = active;
+    $('moderatorForm').classList.toggle('hidden', active);
+    $('moderatorLogout').classList.toggle('hidden', !active);
+    render();
+  }
+  async function loadModerator() {
+    try {
+      const state = await api('/api/moderation/session', {cache:'no-store'});
+      $('moderatorControls').classList.toggle('hidden', !state.enabled);
+      setModerator(state.active);
+    } catch {}
+  }
+  $('moderatorForm').addEventListener('submit',async(e)=>{
+    e.preventDefault();
+    const field=$('moderatorKey'), key=field.value;
+    field.value='';
+    try {
+      await api('/api/moderation/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});
+      setModerator(true);
+      showToast('Owner moderation is on.');
+    } catch(err){showToast(err.message,true);}
+  });
+  $('moderatorLogout').addEventListener('click',async()=>{
+    try {
+      await api('/api/moderation/session',{method:'DELETE'});
+      closeEditor();setModerator(false);showToast('Signed out of moderation.');
+    } catch(err){showToast(err.message,true);}
+  });
+  async function removeAsModerator(spot) {
+    if (!confirm('Remove this place from the public map?')) return;
+    try {
+      await api('/api/moderation/spots/'+encodeURIComponent(spot.id),{method:'DELETE'});
+      spots=spots.filter(p=>p.id!==spot.id);render();
+      showToast('Place removed from the public map.');
+    } catch(err){showToast(err.message,true);await loadModerator();}
+  }
   function popupHtml(p) {
     const n=p.reviews?.length||0, avg=(key)=>mean(p.reviews,key);
     const rating=(key,label)=>'<div class="rating-chip"><b>'+(avg(key)?'★ '+avg(key):'—')+'</b><span>'+label+'</span></div>';
@@ -111,11 +155,13 @@
     const hero=p.photos?.[0]?'<img class="detail-photo" src="'+esc(p.photos[0])+'" alt="Photo of '+esc(p.title)+'">':'<div class="photo-placeholder" aria-hidden="true">WC</div>';
     const saved=savedIds.has(p.id);
     return '<article class="spot-detail"><div class="detail-top">'+hero+'<div><h2 class="detail-title">'+esc(p.title)+'</h2><div class="detail-meta">'+esc(labels.access[p.access]||labels.access.unknown)+'<br>'+esc(labels.toilet[p.hasToilet]||labels.toilet.maybe)+' · '+esc(labels.step[p.stepFree]||labels.step.unknown)+'</div></div></div>'
+      +(p.createdByModerator?'<p class="detail-meta">Added by a moderator</p>':'')
       +(p.desc?'<p class="detail-description">'+esc(p.desc)+'</p>':'')
       +(photos?'<div class="spot-photos">'+photos+'</div>':'')
       +'<div class="detail-toolbar"><span class="detail-meta">'+(n?n+' '+(n===1?'review':'reviews'):'No reviews yet')+'</span><div class="detail-actions"><button type="button" class="share-location" data-share="'+esc(p.id)+'">Share</button><button type="button" class="save-location" data-save="'+esc(p.id)+'" aria-pressed="'+saved+'">'+(saved?'♥ Saved':'♡ Save place')+'</button></div></div>'
       +'<div class="ratings">'+rating('cleanliness','Cleanliness')+rating('accessibility','Access')+rating('overall','Overall')+'</div>'
       +'<form class="review-form" data-review="'+esc(p.id)+'"><p>Leave feedback</p><div class="two-col"><label>Cleanliness<select name="cleanliness"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label><label>Accessibility<select name="accessibility"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label></div><label>Overall<select name="overall"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label><button type="submit">Send feedback</button></form>'
+      +(moderator?'<button type="button" class="delete-btn" data-moderator-remove>Remove as moderator</button>':'')
       +(owners[p.id]?'<button type="button" class="popup-edit" data-edit="'+esc(p.id)+'">Edit this place</button>':'')
       +'</article>';
   }
@@ -131,6 +177,7 @@
     });
     root.querySelector('[data-save]')?.addEventListener('click',()=>toggleSaved(p.id));
     root.querySelector('[data-share]')?.addEventListener('click',()=>shareSpot(spots.find((s)=>s.id===p.id)));
+    root.querySelector('[data-moderator-remove]')?.addEventListener('click',()=>removeAsModerator(p));
     root.querySelector('[data-edit]')?.addEventListener('click',()=>openEditor(spots.find(s=>s.id===p.id)));
   }
   function closeSpotDetails() {
@@ -213,11 +260,12 @@
   }
   async function loadSpots() { try { spots=await api('/api/spots'); render(); await migrateLegacy(); openSharedSpot(); } catch(err) { $('loading').textContent='The map could not connect. Check your connection and refresh.'; showToast(err.message,true); } }
   function openEditor(spot=null) {
+    editorAsModerator=moderator&&!spot;
     editingId=spot?.id||null; draftCoords=spot?{lat:spot.lat,lng:spot.lng}:null; selectedPhotos=(spot?.photos||[]).slice();
-    $('formTitle').textContent=spot?'Edit place':'Add a place'; $('formSubtitle').textContent=spot?'Update the place details for everyone.':'Help someone find a restroom nearby.';
+    $('formTitle').textContent=spot?'Edit place':'Add a place'; $('formSubtitle').textContent=spot?'Update the place details for everyone.':(editorAsModerator?'This place will be credited to a moderator.':'Help someone find a restroom nearby.');
     $('title').value=spot?.title||''; $('access').value=spot?.access||'unknown'; $('hasToilet').value=spot?.hasToilet||'maybe'; $('stepFree').value=spot?.stepFree||'unknown'; $('desc').value=spot?.desc||'';
     $('coords').textContent=draftCoords?draftCoords.lat.toFixed(5)+', '+draftCoords.lng.toFixed(5):'Choose a point on the map';
-    $('saveBtn').textContent=spot?'Save changes':'Publish place'; $('photos').value=''; $('photoPreview').innerHTML='';
+    $('saveBtn').textContent=spot?'Save changes':(editorAsModerator?'Publish as moderator':'Publish place'); $('photos').value=''; $('photoPreview').innerHTML='';
     selectedPhotos.forEach((url)=>{const img=document.createElement('img');img.src=url;$('photoPreview').appendChild(img);});
     $('deleteBtn')?.remove();
     if(spot){const button=document.createElement('button');button.type='button';button.id='deleteBtn';button.className='delete-btn';button.textContent='Delete place';button.onclick=()=>deleteSpot(spot);$('spotForm').querySelector('.panel-actions').prepend(button);}
@@ -302,20 +350,20 @@
     for(const key of ['title','access','hasToilet','stepFree','desc'])form.append(key,$(key).value);
     form.append('lat',draftCoords.lat); form.append('lng',draftCoords.lng);
     const isEdit=Boolean(editingId), currentId=editingId, ownerToken=isEdit?owners[currentId]:token();
-    form.append('ownerToken',ownerToken);
+    if(!editorAsModerator)form.append('ownerToken',ownerToken);
     selectedPhotos.filter((x)=>typeof x==='string').forEach((url)=>form.append('keepPhotos',url));
     selectedPhotos.filter((x)=>x instanceof File).forEach((file)=>form.append('photos',file));
     const save=$('saveBtn'); saving=true; save.disabled=true; save.textContent='Saving…';
     try {
-      const url=isEdit?'/api/spots/'+encodeURIComponent(currentId):'/api/spots';
+      const url=isEdit?'/api/spots/'+encodeURIComponent(currentId):(editorAsModerator?'/api/moderation/spots':'/api/spots');
       const spot=await api(url,{method:isEdit?'PUT':'POST',body:form});
-      if(!isEdit){owners[spot.id]=ownerToken;localStorage.setItem(KEY,JSON.stringify(owners));}
+      if(!isEdit&&!editorAsModerator){owners[spot.id]=ownerToken;localStorage.setItem(KEY,JSON.stringify(owners));}
       spots=isEdit?spots.map((item)=>item.id===spot.id?spot:item):[...spots,spot];
       if(draftMarker){map.removeLayer(draftMarker);draftMarker=null;}
       closeEditor(); setActiveView('map'); render(); map.setView([spot.lat,spot.lng],Math.max(map.getZoom(),16));
       showToast(isEdit?'Place updated.':'Place added to the community map.');
     } catch(err) { showToast(err.message,true); }
-    finally { saving=false; save.disabled=false; save.textContent=isEdit?'Save changes':'Publish place'; }
+    finally { saving=false; save.disabled=false; save.textContent=isEdit?'Save changes':(editorAsModerator?'Publish as moderator':'Publish place'); }
   });
   async function deleteSpot(spot){if(!confirm(`Delete “${spot.title}” from the map?`))return;try{await api(`/api/spots/${encodeURIComponent(spot.id)}`,{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({ownerToken:owners[spot.id]})});delete owners[spot.id];localStorage.setItem(KEY,JSON.stringify(owners));spots=spots.filter(s=>s.id!==spot.id);render();closeEditor();showToast('Place deleted.');}catch(err){showToast(err.message,true);}}
   $('search').addEventListener('input',render);
@@ -327,6 +375,7 @@
   window.addEventListener('keydown',(e)=>{if(e.key==='Escape'){if(pickMode)cancelPicking();else if(!$('aboutBackdrop').classList.contains('hidden'))closeAbout();else closeEditor();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('search').focus();}});
   if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(()=>{}));
   loadSpots();
+  loadModerator();
 })();
 </script>
 </body>
